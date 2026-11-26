@@ -46,6 +46,19 @@ services:
       - 8091 # port for web interface
       - 3000 # port for Z-Wave JS websocket server
 
+  mosquitto:
+    container_name: mosquitto
+    image: eclipse-mosquitto:latest
+    pull_policy: daily
+    restart: unless-stopped
+    user: "1883"
+    ports:
+      - "1883:1883"
+    volumes:
+      - /docker/mosquitto/config:/mosquitto/config
+      - /docker/mosquitto/data:/mosquitto/data
+      - /docker/mosquitto/log:/mosquitto/log
+
 volumes:
   zwave-config:
     name: zwave-config
