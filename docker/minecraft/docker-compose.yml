@@ -24,6 +24,7 @@ services:
       # attach the relative directory 'data' to the container's /data path
       - /docker/minecraft/server0:/data
       # - /docker/minecraft/plugins
+    restart: unless-stopped
 
 networks:
   default:
